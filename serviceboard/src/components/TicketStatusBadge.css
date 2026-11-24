@@ -1,0 +1,35 @@
+.status-badge {
+  align-items: center;
+  display: inline-flex;
+  font-size: 0.9rem;
+  font-weight: 600;
+  gap: 0.55rem;
+  white-space: nowrap;
+}
+
+.status-badge::before {
+  background: var(--dot, var(--muted));
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot, var(--muted)) 25%, transparent);
+  content: '';
+  height: 0.6rem;
+  width: 0.6rem;
+}
+
+.status-new { --dot: var(--tile-blue); }
+.status-in-progress { --dot: var(--progress-green); }
+.status-waiting { --dot: var(--signal-yellow); }
+.status-escalated { --dot: var(--signal-red); }
+.status-resolved { --dot: var(--done-grey); }
+.status-rejected { --dot: var(--rejected-grey); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-escalated::before {
+    animation: escalated-pulse 2.4s ease-out infinite;
+  }
+}
+
+@keyframes escalated-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal-red) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 8px transparent; }
+}

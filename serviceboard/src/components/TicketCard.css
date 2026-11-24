@@ -1,0 +1,51 @@
+.ticket-row {
+  transition: background-color 0.15s ease;
+}
+
+.ticket-row td {
+  border-top: 1px solid var(--line);
+  padding: 0.75rem 0.9rem;
+  vertical-align: baseline;
+}
+
+.ticket-row td:nth-child(2) { text-wrap: pretty; }
+
+.ticket-row:hover { background: color-mix(in srgb, var(--ink) 5%, var(--paper)); }
+
+.ticket-row td:first-child { box-shadow: inset 5px 0 0 var(--bar, var(--line)); padding-left: 1.2rem; }
+.row-new { --bar: var(--tile-blue); }
+.row-in-progress { --bar: var(--progress-green); }
+.row-waiting { --bar: var(--signal-yellow); }
+.row-escalated { --bar: var(--signal-red); }
+.row-resolved { --bar: var(--done-grey); }
+.row-rejected { --bar: var(--rejected-grey); }
+
+.ticket-number {
+  font-family: var(--font-signage);
+  font-size: 1.15rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ticket-time {
+  font-family: var(--font-signage);
+  font-size: clamp(1.45rem, 1.2rem + 0.5vw, 1.8rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.time-old { color: var(--muted); font-weight: 600; text-decoration: line-through; }
+.time-new {
+  text-decoration: underline 3px var(--signal-yellow);
+  text-underline-offset: 5px;
+}
+
+.ticket-row.is-escalated { background: var(--row-escalated); }
+.ticket-row.is-escalated:hover {
+  background: color-mix(in srgb, var(--signal-red) 18%, var(--row-escalated));
+}
+.ticket-row.is-rejected { color: var(--muted); }
+.ticket-row.is-rejected .ticket-time { font-weight: 600; }
+.is-struck { text-decoration: line-through; }

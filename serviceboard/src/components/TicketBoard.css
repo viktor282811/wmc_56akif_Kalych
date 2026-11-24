@@ -1,0 +1,86 @@
+.ticket-board {
+  margin-bottom: 2.5rem;
+}
+
+.board-heading {
+  font-family: var(--font-signage);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  text-wrap: balance;
+}
+
+.board-count {
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 0.35rem;
+}
+
+.ticket-table {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent);
+  overflow: hidden;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.ticket-table th:nth-child(1) { width: 9%; }
+.ticket-table th:nth-child(2) { width: 26%; }
+.ticket-table th:nth-child(3) { width: 14%; }
+.ticket-table th:nth-child(4) { width: 11%; }
+.ticket-table th:nth-child(5) { width: 7%; }
+.ticket-table th:nth-child(6) { width: 16%; }
+.ticket-table th:nth-child(7) { width: 17%; }
+
+.ticket-table th {
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  border-bottom: 2px solid var(--ink);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  .ticket-table,
+  .ticket-table tbody {
+    display: block;
+  }
+
+  .ticket-table thead { display: none; }
+
+  .ticket-table .ticket-row {
+    align-items: baseline;
+    border-left: 5px solid var(--bar, var(--line));
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 0.1rem 1rem;
+    grid-template-areas:
+      'num time'
+      'title title'
+      'status status';
+    grid-template-columns: 1fr auto;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .ticket-table .ticket-row:first-child { border-top: 0; }
+
+  .ticket-table .ticket-row td {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .ticket-table .ticket-row td:nth-child(1) { box-shadow: none; grid-area: num; padding: 0; }
+  .ticket-table .ticket-row td:nth-child(2) { grid-area: title; }
+  .ticket-table .ticket-row td:nth-child(3),
+  .ticket-table .ticket-row td:nth-child(4),
+  .ticket-table .ticket-row td:nth-child(5) { display: none; }
+  .ticket-table .ticket-row td:nth-child(6) { grid-area: time; font-size: 1.5rem; }
+  .ticket-table .ticket-row td:nth-child(7) { grid-area: status; margin-top: 0.25rem; }
+}

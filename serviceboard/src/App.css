@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light dark;
+
+  --hall: light-dark(#E9EDEE, #0E1614);        --paper: light-dark(#FAFAF7, #162220);       --ink: light-dark(#1F3B34, #E7EEEB);         --muted: light-dark(#566661, #9BB0A9);
+  --line: light-dark(#CBD3D1, #2A3A36);
+  --chalkboard: light-dark(#1F3B34, #142B25);  --chalk: #F2F4F1;
+
+  --signal-yellow: #F2B705;
+  --signal-red: light-dark(#C23B22, #E5604A);
+  --tile-blue: light-dark(#3E6FA3, #6B9BD1);
+  --progress-green: light-dark(#4C8A6F, #5FB08C);
+  --done-grey: light-dark(#A3B5AE, #5C706A);
+  --rejected-grey: light-dark(#9AA3A0, #66716E);
+  --row-escalated: light-dark(#F7E4DF, #3A1E1B);
+
+  --radius: 12px;
+  --font-signage: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-text: 'Source Sans 3', system-ui, sans-serif;
+}
+
+body {
+  background: var(--hall);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--signal-yellow);
+  color: #1F3B34;
+}
+
+:focus-visible {
+  outline: 3px solid var(--signal-yellow);
+  outline-offset: 2px;
+}
+
+.app-page {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: clamp(1rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem);
+}

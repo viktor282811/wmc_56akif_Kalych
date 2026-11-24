@@ -1,0 +1,7 @@
+.empty-state {
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  padding: 1.5rem 1.2rem;
+}

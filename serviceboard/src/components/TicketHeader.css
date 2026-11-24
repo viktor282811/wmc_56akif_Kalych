@@ -1,0 +1,28 @@
+.ticket-header {
+  align-items: flex-end;
+  background: var(--chalkboard);
+  border-radius: 0 0 var(--radius) var(--radius);
+  color: var(--chalk);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 4vw, 2.25rem) clamp(1rem, 4vw, 2rem) clamp(1rem, 3vw, 1.75rem);
+}
+
+.ticket-header-title {
+  font-family: var(--font-signage);
+  font-size: clamp(2.2rem, 1.5rem + 3vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.ticket-header-team { color: color-mix(in srgb, var(--chalk) 72%, transparent); margin-top: 0.4rem; }
+.ticket-header-actions { color: var(--signal-yellow); font-weight: 600; }
+
+@media (min-width: 1164px) {
+  .ticket-header {
+    padding-inline: calc((100% - 1100px) / 2 + 2rem);
+  }
+}
