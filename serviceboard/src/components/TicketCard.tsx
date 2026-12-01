@@ -4,19 +4,25 @@ import TicketStatusBadge from './TicketStatusBadge';
 
 interface TicketCardProps {
   ticket: Ticket;
+  isSelected: boolean;
+  onSelect: (ticket: Ticket) => void;
 }
 
-const TicketCard = ({ ticket }: TicketCardProps) => {
+const TicketCard = ({ ticket, isSelected, onSelect }: TicketCardProps) => {
   const rejected = ticket.status === 'rejected';
   const escalated = ticket.status === 'escalated';
   const waiting = ticket.status === 'waiting' && ticket.extendedDueTime;
 
-  let rowClass = `ticket-row row-${ticket.status}`;
-  if (rejected) rowClass += ' is-rejected';
-  if (escalated) rowClass += ' is-escalated';
+  const rowClass = [
+    'ticket-row',
+    `row-${ticket.status}`,
+    rejected ? 'is-rejected' : '',
+    escalated ? 'is-escalated' : '',
+    isSelected ? 'is-selected' : '',
+  ].filter(Boolean).join(' ');
 
   return (
-    <tr className={rowClass}>
+    <tr className={rowClass} onClick={() => onSelect(ticket)}>
       <td className={rejected ? 'ticket-number is-struck' : 'ticket-number'}>
         {ticket.ticketNumber}
       </td>

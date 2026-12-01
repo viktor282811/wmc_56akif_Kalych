@@ -6,9 +6,11 @@ import EmptyState from './EmptyState';
 interface TicketBoardProps {
   title: string;
   tickets: Ticket[];
+  selectedTicketId?: number;
+  onTicketSelect: (ticket: Ticket) => void;
 }
 
-const TicketBoard = ({ title, tickets }: TicketBoardProps) => {
+const TicketBoard = ({ title, tickets, selectedTicketId, onTicketSelect }: TicketBoardProps) => {
   return (
     <section className="ticket-board">
       <h2 className="board-heading">
@@ -31,7 +33,12 @@ const TicketBoard = ({ title, tickets }: TicketBoardProps) => {
           </thead>
           <tbody>
             {tickets.map((ticket) => (
-              <TicketCard key={ticket.id} ticket={ticket} />
+              <TicketCard
+                key={ticket.id}
+                ticket={ticket}
+                isSelected={ticket.id === selectedTicketId}
+                onSelect={onTicketSelect}
+              />
             ))}
           </tbody>
         </table>

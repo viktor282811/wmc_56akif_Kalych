@@ -5,7 +5,7 @@ interface TicketStatusBadgeProps {
   status: TicketStatus;
 }
 
-const statusInfo: Record<TicketStatus, { label: string; className: string }> = {
+export const statusInfo: Record<TicketStatus, { label: string; className: string }> = {
   new: { label: 'Neu', className: 'status-new' },
   'in-progress': { label: 'In Bearbeitung', className: 'status-in-progress' },
   waiting: { label: 'Wartet auf Antwort', className: 'status-waiting' },

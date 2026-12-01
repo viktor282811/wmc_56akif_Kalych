@@ -49,3 +49,10 @@
 .ticket-row.is-rejected { color: var(--muted); }
 .ticket-row.is-rejected .ticket-time { font-weight: 600; }
 .is-struck { text-decoration: line-through; }
+
+.ticket-row { cursor: pointer; }
+.ticket-row.is-selected,
+.ticket-row.is-selected:hover {
+  background: color-mix(in srgb, var(--signal-yellow) 16%, var(--paper));
+}
+.ticket-row.is-selected td:first-child { border-left: 3px solid var(--signal-yellow); }
